@@ -1,159 +1,148 @@
-/**
- * Created by Administrator on 10/5/2016.
- */
+(function () {
+    "use strict";
 
-    //window.onload = function () {
-        //左侧导航栏开始
-            var TOP = 0;
-            var leftbar = document.getElementById('leftbar');
-            var star = document.getElementById('star');
-            var leftStar = document.getElementById('leftstar');
-            var like = document.getElementById('like');
-            var leftLike = document.getElementById('leftlike');
-            var floor1 = document.getElementById('floor1');
-            var leftFloor1 = document.getElementById('leftf1');
-            var floor2 = document.getElementById('floor2');
-            var leftFloor2 = document.getElementById('leftf2');
-            var floor3 = document.getElementById('floor3');
-            var leftFloor3 = document.getElementById('leftf3');
-            var floor4 = document.getElementById('floor4');
-            var leftFloor4 = document.getElementById('leftf4');
-            var floor5 = document.getElementById('floor5');
-            var leftFloor5 = document.getElementById('leftf5');
-            var floor6 = document.getElementById('floor6');
-            var leftFloor6 = document.getElementById('leftf6');
-
-            //储存右侧栏原来的classname
-            var arrClassName=[];
-            for(var i = 1;i < leftStar.parentNode.childNodes.length;i += 4){
-                arrClassName[i] = leftStar.parentNode.childNodes[i].className;
-            }
-        //    滚动效果
-            window.onscroll = function () {
-              TOP = document.body.scrollTop + 200;
-                if(TOP) {
-                    if (TOP < star.offsetTop) {
-                        leftbar.style.display = "none";
-                    } else if (TOP >= star.offsetTop && TOP < like.offsetTop) {
-                        leftbar.style.display = "block";
-                        updateClassName(leftStar);
-                        addClassName(leftStar, "leftactive");
-                        //alert('2')
-                    } else if (TOP >= like.offsetTop && TOP < floor1.offsetTop) {
-                        updateClassName(leftLike);
-                        addClassName(leftLike, "leftactive");
-                    } else if (TOP >= floor1.offsetTop && TOP < floor2.offsetTop) {
-                        updateClassName(leftFloor1);
-                        addClassName(leftFloor1, "leftactive");
-                    } else if (TOP >= floor2.offsetTop && TOP < floor3.offsetTop) {
-                        updateClassName(leftFloor2);
-                        addClassName(leftFloor2, "leftactive");
-                    } else if (TOP >= floor3.offsetTop && TOP < floor4.offsetTop) {
-                        updateClassName(leftFloor3);
-                        addClassName(leftFloor3, "leftactive");
-                    } else if (TOP >= floor4.offsetTop && TOP < floor5.offsetTop) {
-                        updateClassName(leftFloor4);
-                        addClassName(leftFloor4, "leftactive");
-                    } else if (TOP >= floor5.offsetTop && TOP < floor6.offsetTop) {
-                        updateClassName(leftFloor5);
-                        addClassName(leftFloor5, "leftactive");
-                    } else if (TOP >= floor6.offsetTop ) {
-                        updateClassName(leftFloor6);
-                        addClassName(leftFloor6, "leftactive");
-                    }
-                }
-            };
-                //左侧跳转
-                toplace(leftStar,star);
-                toplace(leftLike,like);
-                toplace(leftFloor1,floor1);
-                toplace(leftFloor2,floor2);
-                toplace(leftFloor3,floor3);
-                toplace(leftFloor4,floor4);
-                toplace(leftFloor5,floor5);
-                toplace(leftFloor6,floor6);
-        //初始化其他兄弟元素的classname
-        function updateClassName(ele){
-            for(var i = 1;i < leftStar.parentNode.childNodes.length;i += 4){
-                leftStar.parentNode.childNodes[i].className = arrClassName[i];
-            }
-        }
-        //为元素添加新classname
-        function addClassName(ele,classname){
-            if(!ele.className){
-                ele.className = classname;
-            }else{
-                newclassname = ele.className;
-                newclassname += " ";
-                newclassname += classname;
-                ele.className = newclassname;
-            }
-        }
-
-        //左侧导航栏结束
-
-        //右侧导航栏开始
-            var phone = document.getElementById('phone');
-            var ask = document.getElementById('ask');
-            var phoneshow = document.getElementById('phoneshow');
-            var askshow = document.getElementById('askshow');
-            phone.onmouseover = function () {
-                phoneshow.style.display = "block";
-            };
-            phone.onmouseout = function () {
-                phoneshow.style.display = "none";
-            };
-            ask.onmouseover = function () {
-                askshow.style.display = "block";
-            };
-            ask.onmouseout = function () {
-                askshow.style.display = "none";
-            };
-        //右侧返回顶部
-        var totop = document.getElementById('totop');
-        var target = 0;
-            totop.onclick = function () {
-                clearInterval(timer);
-                var timer = setInterval(function () {
-                    target = document.body.scrollTop -50;
-                    window.scrollTo(0, target);
-                    if (parseInt(target) < 60) {
-                        window.scroll(0, 0);
-                        clearInterval(timer);
-                    }
-                }, 1);
-            };
-    //封装缓慢跳转到目标位置的函数
-    function toplace(ele,tar){ // ele 是要点击的触发跳转的元素,tar是要跳转的目标位置(也是目标元素)
-        var target = 0;
-
-            ele.onclick = function () {
-                if(document.body.scrollTop > tar.offsetTop){
-                    clearInterval(timer);
-                    var timer = setInterval(function () {
-                        target = document.body.scrollTop -50;
-                        window.scrollTo(tar.offsetTop, target);
-                        if (parseInt(target) < tar.offsetTop) {
-                            window.scroll(tar.offsetTop, tar.offsetTop);
-                            clearInterval(timer);
-                        }
-                        leftbar.style.display = "block";
-                    }, 1);
-                }else if(document.body.scrollTop < tar.offsetTop){
-                    clearInterval(timer);
-                    var timer = setInterval(function () {
-                        target = document.body.scrollTop + 50;
-                        window.scrollTo(tar.offsetTop, target);
-                        if (parseInt(target) > tar.offsetTop - 50) {
-                            window.scroll(tar.offsetTop, tar.offsetTop);
-                            clearInterval(timer);
-                        }
-                        leftbar.style.display = "block";
-                    }, 1);
-                }
-            };
-    
-
+    function getScrollTop() {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
     }
-    //};
 
+    function getElementTop(el) {
+        var rect = el.getBoundingClientRect();
+        return rect.top + getScrollTop();
+    }
+
+    function smoothScrollTo(top) {
+        var targetTop = Math.max(0, Math.round(top));
+        if ("scrollBehavior" in document.documentElement.style) {
+            window.scrollTo({ top: targetTop, behavior: "smooth" });
+        } else {
+            window.scrollTo(0, targetTop);
+        }
+    }
+
+    // 1. 左侧楼层电梯导航（修复标准模式 scrollTop 恒为 0 与 childNodes 脆弱遍历）
+    var leftbar = document.getElementById("leftbar");
+    var floorPairs = [
+        { btn: document.getElementById("leftstar"), target: document.getElementById("star") },
+        { btn: document.getElementById("leftlike"), target: document.getElementById("like") },
+        { btn: document.getElementById("leftf1"), target: document.getElementById("floor1") },
+        { btn: document.getElementById("leftf2"), target: document.getElementById("floor2") },
+        { btn: document.getElementById("leftf3"), target: document.getElementById("floor3") },
+        { btn: document.getElementById("leftf4"), target: document.getElementById("floor4") },
+        { btn: document.getElementById("leftf5"), target: document.getElementById("floor5") },
+        { btn: document.getElementById("leftf6"), target: document.getElementById("floor6") }
+    ].filter(function (pair) {
+        return pair.btn && pair.target;
+    });
+
+    function updateLeftbarState() {
+        if (!leftbar || floorPairs.length === 0) {
+            return;
+        }
+        var scrollPos = getScrollTop() + 220;
+        var firstTop = getElementTop(floorPairs[0].target);
+
+        if (scrollPos < firstTop) {
+            leftbar.classList.remove("is-visible");
+            for (var i = 0; i < floorPairs.length; i++) {
+                floorPairs[i].btn.classList.remove("leftactive");
+            }
+            return;
+        }
+
+        leftbar.classList.add("is-visible");
+
+        var activeIdx = 0;
+        for (var j = 0; j < floorPairs.length; j++) {
+            if (scrollPos >= getElementTop(floorPairs[j].target)) {
+                activeIdx = j;
+            }
+        }
+
+        for (var k = 0; k < floorPairs.length; k++) {
+            floorPairs[k].btn.classList.toggle("leftactive", k === activeIdx);
+        }
+    }
+
+    var scrollTicking = false;
+    window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(function () {
+                updateLeftbarState();
+                scrollTicking = false;
+            });
+        }
+    }, { passive: true });
+
+    window.addEventListener("resize", updateLeftbarState);
+    updateLeftbarState();
+
+    // 绑定左侧电梯点击与键盘跳转
+    for (var p = 0; p < floorPairs.length; p++) {
+        (function (pair) {
+            function jumpToFloor() {
+                smoothScrollTo(getElementTop(pair.target) - 16);
+            }
+            pair.btn.addEventListener("click", jumpToFloor);
+            pair.btn.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    jumpToFloor();
+                }
+            });
+        })(floorPairs[p]);
+    }
+
+    // 2. 右侧栏热线与咨询浮层（150ms 延迟收起，避免鼠标移入闪烁）
+    function bindHoverPanel(containerId) {
+        var el = document.getElementById(containerId);
+        if (!el) {
+            return;
+        }
+        var closeTimer = null;
+
+        el.addEventListener("mouseenter", function () {
+            if (closeTimer) {
+                clearTimeout(closeTimer);
+                closeTimer = null;
+            }
+            el.classList.add("is-open");
+        });
+
+        el.addEventListener("mouseleave", function () {
+            closeTimer = setTimeout(function () {
+                el.classList.remove("is-open");
+            }, 150);
+        });
+
+        var trigger = el.querySelector("a");
+        if (trigger) {
+            trigger.addEventListener("click", function (e) {
+                e.preventDefault();
+                el.classList.toggle("is-open");
+            });
+        }
+    }
+
+    bindHoverPanel("phone");
+    bindHoverPanel("ask");
+
+    // 3. 右侧返回顶部（原生平滑滚动，彻底移除冲突 1ms setInterval）
+    var totop = document.getElementById("totop");
+    if (totop) {
+        totop.addEventListener("click", function () {
+            smoothScrollTo(0);
+        });
+    }
+
+    // 4. 页脚国家/地区选择器跳转
+    var regionSelect = document.getElementById("regionSelect");
+    if (regionSelect) {
+        regionSelect.addEventListener("change", function () {
+            var url = this.value;
+            if (url && /^https?:\/\//i.test(url)) {
+                window.open(url, "_blank", "noopener,noreferrer");
+            }
+        });
+    }
+})();

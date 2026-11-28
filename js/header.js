@@ -1,309 +1,296 @@
-/**
- * Created by Administrator on 2016/10/5.
- */
-var navCul = document.getElementById("navCul");
-        var items = navCul.children;
-        var len = items.length;
-        var navLink = document.getElementById("navLink");
+(function () {
+    "use strict";
 
-//            banner 左侧商品详细分栏
-        for(var i = 0; i<len; i++){
-            items[i].index = i;
-            items[i].onmouseover = function(){
-                this.children[0].children[1].style.display = "block";
-                this.children[0].style.backgroundColor = "#f7f7f7";
-            }
-            items[i].onmouseout = function(){
-                this.children[0].children[1].style.display = "none";
-                this.children[0].style.backgroundColor = "#fff";
+    // 1. 左侧商品分类菜单（悬停展开 + 120ms 防抖关闭）
+    var navCul = document.getElementById("navCul");
+    if (navCul) {
+        var catItems = navCul.children;
+        var catCloseTimer = null;
+
+        function clearActiveCategories() {
+            for (var j = 0; j < catItems.length; j++) {
+                catItems[j].classList.remove("is-active");
             }
         }
 
-//          导航条中"社交平台" 和"手机版"两个标签内的隐藏块
-        navLink.children[0].onmouseover = function () {
-            navLink.children[0].style.color = "#c81623";
-            navLink.children[1].style.display = "block";
-            navLink.children[1].style.zIndex = "999";
-        }
-        navLink.children[1].onmouseover = function () {
-            navLink.children[1].style.display = "block";
-        }
-        navLink.children[1].onmouseout = function () {
-            navLink.children[1].style.display = "none";
-        }
-        navLink.children[0].onmouseout = function () {
-            navLink.children[0].style.color = "#fff";
-            navLink.children[1].style.display = "none";
-        }
-        navLink.children[2].onmouseover = function () {
-            navLink.children[2].style.color = "#c81623";
-            navLink.children[3].style.display = "block";
-            navLink.children[3].style.zIndex = "999";
-        }
-        navLink.children[3].onmouseover = function () {
-            navLink.children[3].style.display = "block";
-        }
-        navLink.children[3].onmouseout = function () {
-            navLink.children[3].style.display = "none";
-        }
-        navLink.children[2].onmouseout = function () {
-            navLink.children[2].style.color = "#fff";
-            navLink.children[3].style.display = "none";
+        for (var i = 0; i < catItems.length; i++) {
+            (function (item) {
+                item.addEventListener("mouseenter", function () {
+                    if (catCloseTimer) {
+                        clearTimeout(catCloseTimer);
+                        catCloseTimer = null;
+                    }
+                    clearActiveCategories();
+                    item.classList.add("is-active");
+                });
+            })(catItems[i]);
         }
 
-//          中部 banner 特效开始
-        var shopCar = document.getElementById("shopCar");
-        var ArrowL = document.getElementById("ArrowL");
-        var ArrowR = document.getElementById("ArrowR");
-        var wrapCar = document.getElementById("wrapCar");
-        var wrapCarUl = document.getElementById("wrapCarUl");
-        var wCitems = wrapCarUl.children;
-        var wClen = wCitems.length;
-        var num = 0;
-        var timer=null, timer1 = null, timer2 = null, timer3 = null, timer4 = null;
-        var circles = document.getElementById("circles");
-        var circlesItems = circles.children;
+        navCul.addEventListener("mouseleave", function () {
+            catCloseTimer = setTimeout(clearActiveCategories, 120);
+        });
+    }
 
-
-
-
-//            中部右侧上方 shop_news 的滚动文字块
-        var timer5 = null, timer6 = null;
-        var hornScroll = document.getElementById("hornScoll");
-        timer6 = setInterval(autoPlay, 30);
-        function autoPlay() {
-            num -= 0.5;      // num 代表图片透明度
-            num <= -480 ? num = 0 : num;
-            hornScroll.style.top = num + "px";
-
-            if(num % 60 == 0){
-                clearInterval(timer6);
-                timer5 = setTimeout(function () {
-                    timer6 = setInterval(autoPlay, 7)
-                }, 2000)
+    // 移动端/平板端分类抽屉切换
+    var categoryToggle = document.getElementById("categoryToggle");
+    var heroCategory = document.getElementById("heroCategory");
+    if (categoryToggle && heroCategory) {
+        categoryToggle.addEventListener("click", function () {
+            if (window.innerWidth > 1024) {
+                return;
             }
-        }
+            var isOpen = heroCategory.classList.toggle("is-drawer-open");
+            categoryToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+    }
 
-//            banner 区的图片自动切换
-/************************************************* 135
-        function autoplay(){
-            var b = isActives();
-            clearInterval(timer2);
-            var a ;
-            if(b != wClen-1){
-                a = b+1;
-            }else{
-                a = 0;
-            }
-            var num = 0;
-            isClear();
-            circlesItems[a].className = "actives";
-            timer2 = setInterval(function () {
-                num = num + 0.1;
-                wCitems[b].style.opacity = 1 - num;
-                wCitems[a].style.opacity = num;
-                wCitems[a].style.display = "block";
-                if ( num > 1) {
-                    wCitems[b].style.display = "none";
-                    clearInterval(timer2);
+    // 2. 顶栏“社交平台”和“手机版”下拉菜单（150ms 延迟收起 + 点击切换）
+    var dropdowns = document.querySelectorAll(".nav-dropdown");
+    for (var d = 0; d < dropdowns.length; d++) {
+        (function (dropdown) {
+            var trigger = dropdown.querySelector(".nav_link_trigger");
+            var closeTimer = null;
+
+            function openDropdown() {
+                if (closeTimer) {
+                    clearTimeout(closeTimer);
+                    closeTimer = null;
                 }
-            }, 20);
-        }
-        function isActives(){                  // 通过判断小圆点的 class:active 确定此时显示的 li 的 index 函数
-            for(var i = 0; i < 6; i++){
-                if(circlesItems[i].className == "actives"){
-                    return i;
+                dropdown.classList.add("is-open");
+                if (trigger) {
+                    trigger.setAttribute("aria-expanded", "true");
                 }
             }
-        }
-        function isClear(){    // 统一清除小圆点的 class
-            for(var j = 0; j < wClen;j++){
-                circlesItems[j].className = "";
-            }
-        }
-        timer3 = setInterval(autoplay, 1000);
-*********************************************************/
 
-
-function showImage(index) {
-    for (var i = 0; i < wClen; i++) {
-        wCitems[i].style.zIndex = 100 - i;//为图片排列顺序
-        wCitems[i].style.opacity = '0';//将图片透明度全部赋值为0
-        circlesItems[i].className = 'active1';//圆点背景色全部设置为黑色
-    }
-    wCitems[index].style.opacity = '1';
-    circlesItems[index].className = 'active2';
-}
-showImage(0);//初始设置下标为0的图片和圆点的样式
-
-var count = 0;//获取计数器
-// 定义自动轮播函数
-function imageMove() {
-    // 判断count的值如果能被6整除，则将count重新赋值为0；
-    if (count % 6 == 0) {
-        count = 0;
-    }
-    // 将count值当做参数传给函数showImage();
-    showImage(count);
-    count++;//执行一次 ＋1
-}
-// 设置两秒调用一次函数imageMove()，并且赋值给imageInitailMove
-var imageInitailMove = setInterval('imageMove()', 2000);
-// 向左点击事件
-
-//      左右箭头的隐藏与消失
-shopCar.onmouseover = function () {
-    ArrowL.style.display = "block";
-    ArrowR.style.display = "block";
-}
-shopCar.onmouseout = function () {
-    ArrowL.style.display = "none";
-    ArrowR.style.display = "none";
-}
-
-ArrowL.onclick = function() {
-    // 先清除定时器
-    clearInterval(imageInitailMove);
-    // 由于和自动轮方向相反所以要判断count的值当值为0时，重新赋值为6，继续循环
-    if (count == 0) {
-        count = 6;
-    }
-    count--;
-    showImage(count);//调用函数count先自－
-    imageInitailMove = setInterval('imageMove()', 2000);
-}
-// 向右的点击事件
-ArrowR.onclick = function() {
-    clearInterval(imageInitailMove);
-    imageMove();//由于和自动轮播的方向相同所以直接调用
-// 重新为定时器赋值
-    imageInitailMove = setInterval('imageMove()', 2000);
-}
-// 圆点的点击事件
-for (var i = 0; i <wClen; i++) {
-    circlesItems[i].index = i;
-    circlesItems[i].onmouseover = function() {
-        clearInterval(imageInitailMove);
-        // 将当前点击的圆点的下标值赋值给count
-        count = this.index;
-        // 调用函数
-        showImage(count);
-        imageInitailMove = setInterval('imageMove()', 2000);
-    }
-}
-/******************************************************************************/
-
-
-/************************************************************************ 286
-
-//            左箭头控制图片切换
-    ArrowL.onmousedown = function () {
-        //console.log(isActives());
-        clearInterval(timer3);
-        var b = isActives();
-        clearInterval(timer2);
-        var a ;
-        if(b != 0){
-            a = b-1;
-        }else{
-            a = 5;
-        }
-        var num = 0;
-        isClear();
-        circlesItems[a].className = "actives";
-        timer2 = setInterval(function () {
-            num = num + 0.1;
-            wCitems[b].style.opacity = 1 - num;
-            wCitems[a].style.opacity = num;
-            wCitems[a].style.display = "block";
-            if ( num > 1) {
-                wCitems[b].style.display = "none";
-                clearInterval(timer2);
-            }
-        }, 20);
-    }
-//            右箭头控制图片切换
-    ArrowR.onmousedown = function () {
-        //console.log(isActives());
-        clearInterval(timer3);
-        var b = isActives();
-        clearInterval(timer2);
-        var a ;
-        if(b != wClen-1){
-            a = b+1;
-        }else{
-            a = 0;
-        }
-        var num = 0;
-        isClear();
-        circlesItems[a].className = "actives";
-        timer2 = setInterval(function () {
-            num = num + 0.1;
-            wCitems[b].style.opacity = 1 - num;
-            wCitems[a].style.opacity = num;
-            wCitems[a].style.display = "block";
-            if ( num > 1) {
-                wCitems[b].style.display = "none";
-                clearInterval(timer2);
-            }
-        }, 20);
-    }
-
-
-//            小圆点控制图片切换
-        for(var i = 0; i < wClen; i++){
-            circlesItems[i].index = i;
-            circlesItems[i].onmouseover = function(){
-                var b = isBlock();
-                var now = this.index;
-                clearInterval(timer);
-                var num = 0;
-                for(var j = 0; j < wClen;j++){
-                    circlesItems[j].className = "";
+            function closeDropdown() {
+                dropdown.classList.remove("is-open");
+                if (trigger) {
+                    trigger.setAttribute("aria-expanded", "false");
                 }
-                circlesItems[now].className = "actives";
-                if( b != this.index ) {
-                    timer = setInterval(function () {
-                        num = num + 0.1;
-                        wCitems[b].style.opacity = 1 - num;
-                        wCitems[now].style.opacity = num;
-                        wCitems[now].style.display = "block";
-                        if ( num > 1) {
-                            wCitems[b].style.display = "none";
-                            clearInterval(timer);
+            }
+
+            dropdown.addEventListener("mouseenter", openDropdown);
+            dropdown.addEventListener("mouseleave", function () {
+                closeTimer = setTimeout(closeDropdown, 150);
+            });
+
+            if (trigger) {
+                trigger.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    if (dropdown.classList.contains("is-open")) {
+                        closeDropdown();
+                    } else {
+                        for (var k = 0; k < dropdowns.length; k++) {
+                            dropdowns[k].classList.remove("is-open");
                         }
-                    }, 10);
+                        openDropdown();
+                    }
+                });
+            }
+        })(dropdowns[d]);
+    }
+
+    // 3. 中部主轮播（修复 z-index 点击穿透、ArrowL 错位与悬停暂停）
+    var shopCar = document.getElementById("shopCar");
+    var arrowL = document.getElementById("ArrowL");
+    var arrowR = document.getElementById("ArrowR");
+    var wrapCarUl = document.getElementById("wrapCarUl");
+    var circles = document.getElementById("circles");
+
+    if (shopCar && wrapCarUl && circles) {
+        var slides = wrapCarUl.children;
+        var dots = circles.children;
+        var slideCount = slides.length;
+        var currentIndex = 0;
+        var carouselTimer = null;
+        var CAROUSEL_INTERVAL = 4000;
+
+        function showImage(index) {
+            currentIndex = (index + slideCount) % slideCount;
+            for (var idx = 0; idx < slideCount; idx++) {
+                var isCurrent = idx === currentIndex;
+                slides[idx].classList.toggle("is-active", isCurrent);
+                if (dots[idx]) {
+                    dots[idx].className = isCurrent ? "active2" : "active1";
+                    if (isCurrent) {
+                        dots[idx].setAttribute("aria-current", "true");
+                    } else {
+                        dots[idx].removeAttribute("aria-current");
+                    }
                 }
             }
         }
-        function isBlock(){
-            for(var i = 0; i < 6; i++){
-                if(wCitems[i].style.display == "block"){
-                    return i;
-                }
+
+        function nextSlide() {
+            showImage(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            showImage(currentIndex - 1);
+        }
+
+        function startCarousel() {
+            stopCarousel();
+            carouselTimer = setInterval(nextSlide, CAROUSEL_INTERVAL);
+        }
+
+        function stopCarousel() {
+            if (carouselTimer) {
+                clearInterval(carouselTimer);
+                carouselTimer = null;
             }
         }
-************************************************************************/
 
+        showImage(0);
+        startCarousel();
 
-//            搜索区的搜索框内a标签的消失于隐藏
-        var hideIcon = document.getElementById("hideIcon");
-        var imgBox = document.getElementById("imgBox");
-        hideIcon.onclick = function () {
-            imgBox.style.display = "none";
-        };
+        shopCar.addEventListener("mouseenter", stopCarousel);
+        shopCar.addEventListener("mouseleave", startCarousel);
+        shopCar.addEventListener("focusin", stopCarousel);
+        shopCar.addEventListener("focusout", startCarousel);
 
-//
-        var miix5 = document.getElementById("miix5");
-        var miix5Hide = document.getElementById("miix5Hide");
-        miix5.onfocus = function () {
-            miix5Hide.style.display = "none";
-        }
-        miix5.onblur = function () {
-            miix5Hide.style.display = "block";
+        if (arrowL) {
+            arrowL.addEventListener("click", function () {
+                prevSlide();
+            });
         }
 
+        if (arrowR) {
+            arrowR.addEventListener("click", function () {
+                nextSlide();
+            });
+        }
 
+        for (var c = 0; c < dots.length; c++) {
+            (function (dotIndex) {
+                dots[dotIndex].addEventListener("mouseenter", function () {
+                    showImage(dotIndex);
+                });
+                dots[dotIndex].addEventListener("click", function () {
+                    showImage(dotIndex);
+                });
+                dots[dotIndex].addEventListener("keydown", function (e) {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        showImage(dotIndex);
+                    }
+                });
+            })(c);
+        }
+    }
 
+    // 4. 右侧公告步进轮播（匀速平滑切换 + 悬停暂停）
+    var hornCont = document.getElementById("hornCont");
+    var hornScroll = document.getElementById("hornScoll");
+    if (hornCont && hornScroll && hornScroll.children.length > 1) {
+        var hornIndex = 0;
+        var hornTotal = hornScroll.children.length;
+        var hornTimer = null;
+        var HORN_STEP_HEIGHT = 60;
+        var HORN_INTERVAL = 3000;
 
+        function nextAnnouncement() {
+            hornIndex = (hornIndex + 1) % hornTotal;
+            hornScroll.style.transform = "translateY(" + (-hornIndex * HORN_STEP_HEIGHT) + "px)";
+        }
 
+        function startHorn() {
+            stopHorn();
+            hornTimer = setInterval(nextAnnouncement, HORN_INTERVAL);
+        }
+
+        function stopHorn() {
+            if (hornTimer) {
+                clearInterval(hornTimer);
+                hornTimer = null;
+            }
+        }
+
+        startHorn();
+        hornCont.addEventListener("mouseenter", stopHorn);
+        hornCont.addEventListener("mouseleave", startHorn);
+    }
+
+    // 5. 顶部推广横幅关闭按钮
+    var hideIcon = document.getElementById("hideIcon");
+    var imgBox = document.getElementById("imgBox");
+    if (hideIcon && imgBox) {
+        hideIcon.addEventListener("click", function () {
+            imgBox.hidden = true;
+        });
+    }
+
+    // 6. 搜索框交互（失焦判空不遮字 + 热词点击填充 + 页内商品定位反馈）
+    var searchForm = document.getElementById("searchForm");
+    var miix5 = document.getElementById("miix5");
+    var miix5Hide = document.getElementById("miix5Hide");
+    var searchFeedback = document.getElementById("searchFeedback");
+
+    function updateHotTagsVisibility(isFocused) {
+        if (!miix5Hide || !miix5) {
+            return;
+        }
+        var hasText = miix5.value.trim() !== "";
+        miix5Hide.hidden = isFocused || hasText;
+    }
+
+    function runLocalSearch(keyword) {
+        if (!searchFeedback) {
+            return;
+        }
+        var q = keyword.trim();
+        if (!q) {
+            searchFeedback.textContent = "请输入商品关键词，如 拯救者、小新、ThinkPad";
+            return;
+        }
+        var lower = q.toLowerCase();
+        var names = document.querySelectorAll(".p_name");
+        var matches = [];
+        for (var n = 0; n < names.length; n++) {
+            if (names[n].textContent.toLowerCase().indexOf(lower) !== -1) {
+                matches.push(names[n]);
+            }
+        }
+        if (matches.length > 0) {
+            searchFeedback.textContent = "找到 " + matches.length + " 款与“" + q + "”相关的推荐商品，已定位首项";
+            matches[0].scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+            searchFeedback.textContent = "暂未在当前首页找到“" + q + "”，可浏览下方各楼层精选商品";
+        }
+    }
+
+    if (miix5) {
+        miix5.addEventListener("focus", function () {
+            updateHotTagsVisibility(true);
+        });
+        miix5.addEventListener("blur", function () {
+            updateHotTagsVisibility(false);
+        });
+        miix5.addEventListener("input", function () {
+            updateHotTagsVisibility(document.activeElement === miix5);
+            if (searchFeedback && miix5.value.trim() === "") {
+                searchFeedback.textContent = "";
+            }
+        });
+    }
+
+    if (miix5Hide && miix5) {
+        var hotLinks = miix5Hide.querySelectorAll("a[data-keyword]");
+        for (var h = 0; h < hotLinks.length; h++) {
+            hotLinks[h].addEventListener("click", function (e) {
+                e.preventDefault();
+                var kw = this.getAttribute("data-keyword") || this.textContent;
+                miix5.value = kw;
+                updateHotTagsVisibility(false);
+                runLocalSearch(kw);
+            });
+        }
+    }
+
+    if (searchForm && miix5) {
+        searchForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            runLocalSearch(miix5.value);
+        });
+    }
+})();

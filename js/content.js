@@ -1,63 +1,103 @@
-/**
- * Created by Administrator on 2016/10/4.
- */
-//window.onload = function () {
-//            今日推荐轮播图js部分设置开始
+(function () {
+    "use strict";
+
+    /**
+     * 事件驱动水平滑动轨道（零空载定时器，使用 GPU transform 过渡）
+     */
+    function createHorizontalSlider(options) {
+        var container = options.container;
+        var track = options.track;
+        var prevBtn = options.prevBtn;
+        var nextBtn = options.nextBtn;
+        var getStep = options.getStep;
+
+        if (!container || !track) {
+            return;
+        }
+
+        var offset = 0;
+
+        function getMaxOffset() {
+            return Math.max(0, track.scrollWidth - container.clientWidth);
+        }
+
+        function setButtonState(btn, disabled) {
+            if (!btn) {
+                return;
+            }
+            btn.classList.toggle("is-disabled", disabled);
+            btn.disabled = disabled;
+        }
+
+        function render() {
+            var maxOffset = getMaxOffset();
+            if (offset < 0) {
+                offset = 0;
+            } else if (offset > maxOffset) {
+                offset = maxOffset;
+            }
+            track.style.transform = "translateX(" + (-offset) + "px)";
+            setButtonState(prevBtn, offset <= 0);
+            setButtonState(nextBtn, offset >= maxOffset - 1);
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+                offset -= getStep();
+                render();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+                offset += getStep();
+                render();
+            });
+        }
+
+        window.addEventListener("resize", render);
+        render();
+    }
+
+    // 1. 今日推荐横向滚动
     var todayScroll = document.getElementById("today_scroll");
-    var todayUl= todayScroll.children[0];
-    var items = todayUl.children;
-    var arrow = todayScroll.children[1];
-    var arrowL = arrow.children[0];
-    var arrowR = arrow.children[1];
-    var target = 0,leader = 0;
+    if (todayScroll) {
+        var todayUl = todayScroll.querySelector("ul");
+        var todayPrev = todayScroll.querySelector(".arrow_l");
+        var todayNext = todayScroll.querySelector(".arrow_r");
 
-    todayScroll.onmouseover = function () {
-        arrow.style.display = "block";
-    };
-    todayScroll.onmouseout = function () {
-        arrow.style.display = "none";
-    };
+        createHorizontalSlider({
+            container: todayScroll,
+            track: todayUl,
+            prevBtn: todayPrev,
+            nextBtn: todayNext,
+            getStep: function () {
+                var firstItem = todayUl && todayUl.children[0];
+                return firstItem ? firstItem.offsetWidth : 252;
+            }
+        });
+    }
 
-    arrowL.onclick = function () {
-        target += 252;
-    };
-    arrowR.onclick = function () {
-        target -= 252;
-    };
-    setInterval(function () {
-        if(target < -2015){
-            target = 0;
-        }else if(target > 0){
-            target = -1764;
-        }
-        leader = leader + (target - leader) / 10;
-        todayUl.style.left = leader + "px";
-    },1);
-//            今日推荐轮播图js部分设置结束
-
-    //            明星单品轮播图js部分开始
+    // 2. 明星单品横向切换（左箭向左、右箭向右 + 首尾边界禁用态）
     var starScroll = document.getElementById("star_scroll");
-    var  starUl = starScroll.children[0];
-    var starArrow = document.getElementById("star_arrow");
-    var starL = starArrow.children[0];
-    var starR = starArrow.children[1];
-    var targets = 0,leaders = 0;
+    var starL = document.getElementById("star_l");
+    var starR = document.getElementById("star_r");
+    if (starScroll) {
+        var starUl = starScroll.querySelector("ul");
 
-    starL.onclick = function () {
-        targets += 200;
-    };
-    starR.onclick = function () {
-        targets -= 200;
-    };
-    setInterval(function () {
-        if(targets < -2399){
-            targets = 0;
-        } else if(targets > 0){
-            targets = -2200;
-        }
-        leaders = leaders + (targets - leaders)/30;
-        starUl.style.left = leaders + "px";
-    });
-//            明星单品轮播图js部分结束
-
-//}
+        createHorizontalSlider({
+            container: starScroll,
+            track: starUl,
+            prevBtn: starL,
+            nextBtn: starR,
+            getStep: function () {
+                var firstCard = starUl && starUl.children[0];
+                if (!firstCard) {
+                    return 204;
+                }
+                // 单次移动两张卡片宽度，浏览更高效
+                return (firstCard.offsetWidth + 12) * 2;
+            }
+        });
+    }
+})();

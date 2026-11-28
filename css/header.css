@@ -1,702 +1,1286 @@
 @charset "UTF-8";
 
-/***********************************************/
-/****************  头部开始 ********************/
-/************************************************/
+/* =========================================================
+   站点头部：顶栏 / 推广横幅 / Logo搜索 / 主频道导航
+   ========================================================= */
 
-/*头部导航条开始*/
-.nav{
+.site-header {
+    background-color: var(--color-bg-surface);
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* 公共精灵图 */
+.nav_jinling {
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-image: url("../images/jingling.png");
+}
+
+/* 顶部通栏 */
+.topbar {
     width: 100%;
-    height: 38px;
-    background-color: #000;
-}
-.nav .inner_c{
-    width: 1200px;
-    margin: 0 auto;
-}
-.nav_bar{
+    background-color: var(--color-bg-topbar);
+    color: #E5E7EB;
     position: relative;
+    z-index: 600;
 }
-.nav_ul{
-    margin-left: -10px;
-}
-.nav_ul li{
-    position: relative;
-    float: left;
-    padding: 0 10px;
-    color: #ffffff;
-}
-.nav_ul li em{
-    position: absolute;
-    right: 1px;
-    top: 8px;
-    display: block;
-    width: 1px;
-    font-size: 15px;
-}
-.nav_ul li a{
-    text-align: center;
-    height: 38px;
-    line-height: 39px;
-    color: #fff;
-    font-size: 13px;
-}
-.nav_link_1{
-    width: 90px;
-    position: relative;
-    z-index: 9999;
-    margin-left: 380px;
 
+.nav_bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+    gap: 12px;
 }
-.nav_link .nav_downarrow{
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.nav_ul,
+.nav_link,
+.nav_r {
+    display: flex;
+    align-items: center;
+}
+
+.nav_ul li,
+.nav_link > li,
+.nav_r > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav_ul li + li::before,
+.nav_link > li::before {
+    content: "|";
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 11px;
+    margin: 0 2px;
+    pointer-events: none;
+}
+
+.nav_ul li a,
+.nav_link_trigger,
+.nav_r > li > a {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+    color: #E5E7EB;
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.18s ease;
+}
+
+.nav_ul li:first-child a {
+    padding-left: 0;
+}
+
+.nav_ul li a:hover,
+.nav_link_trigger:hover,
+.nav_r > li > a:hover,
+.nav-dropdown.is-open > .nav_link_trigger {
+    color: #FFFFFF;
+}
+
+.nav_ul li a::after,
+.nav_r > li > a::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--color-brand);
+    transform: scaleX(0);
+    transition: transform 0.18s ease;
+}
+
+.nav_ul li:first-child a::after {
+    left: 0;
+}
+
+.nav_ul li a:hover::after,
+.nav_r > li > a:hover::after {
+    transform: scaleX(1);
+}
+
+.nav_downarrow {
+    display: inline-block;
     width: 12px;
     height: 12px;
-    position: absolute;
-    top: 13px;
-    margin-left: 4px;
-    background: url("../images/jiling.png") -211px -25px;
+    margin-left: 5px;
+    background: url("../images/jingling.png") -211px -25px no-repeat;
+    transition: transform 0.2s ease;
 }
-.nav_link_1{
-    height: 38px;
-    line-height: 38px;
-    position: relative;
-    left: 10px;
-    cursor: pointer;
-    font-family: arial,"微软雅黑",sans-serif;
-    font-size: 14px;
-    color: #fff;
+
+.nav-dropdown.is-open .nav_downarrow,
+.nav-dropdown:hover .nav_downarrow {
+    transform: rotate(180deg);
 }
-.nav_link .weibo{
-    width: 156px;
-    border: 1px solid #d3d3d3;
+
+/* 顶栏下拉面板 */
+.nav-dropdown .dropdown-panel {
     position: absolute;
-    left: 400px;
-    top: 38px;
-    padding: 8px 0;
+    top: 100%;
+    left: 0;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-brand);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow-dropdown);
     display: none;
-    background: #ffffff;
+    z-index: 700;
 }
-.nav_link ul a{
+
+.nav-dropdown.is-open .dropdown-panel {
     display: block;
-    height: 31px;
-    line-height: 31px;
-    padding-left: 12px;
 }
-.nav_link ul span{
+
+.nav_link .weibo {
+    width: 164px;
+    padding: 8px 0;
+}
+
+.nav_link .weibo li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 12px;
+    color: var(--color-text-primary);
+    font-size: 13px;
+}
+
+.nav_link .weibo li a:hover {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand);
+}
+
+.nav_link .weibo span {
     width: 31px;
     height: 31px;
-    float: left;
-    cursor: pointer;
+    flex-shrink: 0;
 }
-.nav_link ul em{
-    display: inline-block;
-    height: 31px;
-    line-height: 31px;
-    padding-left: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    color: #000;
+
+.nav_link .weibo em {
+    font-size: 13px;
+    color: inherit;
 }
-/*公共类: 精灵图*/
-.nav_jinling{
-    display: inline-block;
-    background-repeat: no-repeat;
-    background-image: url(../images/jiling.png);
+
+.nav_link .icon_1 { background-position: -3px -269px; }
+.nav_link .icon_2 { background-position: -38px -270px; }
+.nav_link .icon_3 { background-position: -108px -269px; }
+.nav_link .icon_4 { background-position: -209px -269px; }
+.nav_link .icon_5 { background-position: -176px -269px; }
+.nav_link .icon_6 { background-position: -142px -269px; }
+.nav_link .icon_7 { background-position: -243px -270px; }
+
+.nav_link .iPhones {
+    width: 256px;
+    padding: 14px 16px;
 }
-.nav_link ul .icon_1{
-    background-position: -3px -269px;
-}
-.nav_link ul .icon_2{
-    background-position: -38px -270px;
-}
-.nav_link ul .icon_3{
-    background-position: -108px -269px;
-}
-.nav_link ul .icon_4{
-    background-position: -209px -269px;
-}
-.nav_link ul .icon_5{
-    background-position: -176px -269px;
-}
-.nav_link ul .icon_6{
-    background-position: -142px -269px;
-}
-.nav_link ul .icon_7{
-    background-position: -243px -270px;
-}
-.nav_link_2{
-    height: 38px;
-    line-height: 38px;
-    position: absolute;
-    left: 500px;
-    top: 0px;
-    cursor: pointer;
-    font-family: arial,"微软雅黑",sans-serif;
-    font-size: 14px;
-    color: #fff;
-}
-.nav_link_2 em{
-    position: absolute;
-    left: -12px;
-    top: -1px;
-    height: 38px;
-    line-height: 38px;
-    padding-left: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    color: #ffffff;
-}
-.nav_link_2 a{
-    width: 12px;
-    height: 12px;
-    position: absolute;
-    top: 13px;
-    left: 49px;
-}
-.nav_link .iPhones{
-    width: 250px;
-    height: 120px;
-    border: 1px solid #d3d3d3;
-    position: absolute;
-    left: 495px;
-    top: 38px;
-    z-index: 9999;
-    padding: 8px 0;
-    display: none;
-    background: #ffffff;
-}
-.nav_link ul .iPhone{
+
+.nav_link .iPhone {
     position: relative;
-    padding-left: 116px;
-    padding-top: 14px;
+    padding-left: 92px;
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
 }
-.nav_link .iPhone em{
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    display: block;
-    width: 76px;
-    height: 76px;
-    background: url(../images/jiling.png) -88px -592px;
-}
-.nav_link .iPhone .t1{
-    color: #7f807f;
-    font-size: 13px;
-    line-height: 20px;
-}
-.nav_link .iPhone .t2{
-    color: #e2231a;
-    font-size: 13px;
-    line-height: 20px;
-}
-/*导航条右部开始*/
-.nav .nav_r{
+
+.nav_link .iPhone em {
     position: absolute;
     top: 2px;
-    right: 10px;
-    padding-top: 11px;
-    cursor: pointer;
-    float: right;
-}
-.nav .nav_r li{
-    float: left;
-    height: 14px;
-    line-height: 14px;
-    padding: 0 10px;
-    border-right: 1px solid #fff;
-}
-.nav .nav_r li a{
-    color: #ffffff;
-    font-size: 13px;
-}
-.nav .nav_r .shop{
-    border-right: 0;
-}
-.nav .nav_r li span{
-    font-size: 11px;
-    position: absolute;
-    display: inline-block;
-    background-image: url(../images/jiling.png);
-    background-position: -185px -201px;
-    background-repeat: no-repeat;
-    width: 19px;
-    height: 19px;
-    line-height: 18px;
-    padding-left: 2px;
-    top: -1px;
-    right: -10px;
-    text-align: center;
-}
-/*联想Logo 开始*/
-.nav .logo_box{
-    width: 1200px;
-    height: 38px;
-    padding-top: 30px;
-    margin: 0 auto;
-}
-.nav .logo_box .logo{
-    background: url(../images/jiling.png) -4px -363px no-repeat;
-    width: 189px;
-    height: 37px;
-    float: left;
-}
-.nav .logo_box .logo a{
-    text-indent: -9999px;
-    display: block;
-    height: 100%;
-}
-.nav .logo_box .logo_text{
-    float: right;
-    position: relative;
-}
-/*右部搜索框开始*/
-.nav .logo_box .logo_text .search_box{
-    width: 787px;
-    position: relative;
-}
-.nav .logo_box .logo_text a.search_box_img{
-    display: block;
-    float: right;
-    width: 61px;
-    height: 36px;
-    line-height: 36px;
-    text-align: center;
-    background-color: #000;
-    font-size: 16px;
-    font-family: 微软雅黑;
-    color: #fff;
-    position: relative;
-}
-.nav .logo_box .logo_text a.search_box_img span{
-    display: inline-block;
-    width: 25px;
-    height: 23px;
-    position: absolute;
-    top: 6px;
-    left: 18px;
-    background-image: url(../images/search.png);
-}
-.nav .logo_box .logo_text .search_box input{
-    width: 615px;
-    height: 34px;
-    border: 1px solid #d2d2d2;
-    outline: 0;
-    padding: 0 10px;
-    float: right;
-    line-height: 34px;
-    margin-right: -1px;
-    font: 13.3333px Arial;
-}
-.search_box i, .search_box ul {
-    position: absolute;
-    float: right;
-    right: 72px;
-    top: 9px;
-}
-.search_box ul li{
-    float: left;
-    position: relative;
-    z-index: 1;
-}
-.search_box ul li a{
-    font-size: 12px;
-    color: rgb(112, 112, 112);
-    padding-right: 13px;
-    padding-left: 13px;
-    height: 18px;
-    line-height: 18px;
-    display: inline-block;
-    font-family: "微软雅黑";
-    margin-left: 10px;
-    background: rgb(238, 238, 238);
-}
-.nav_search{
-    height: 56px;
-    position: relative;
-}
-.nav_search .ad{
-    position: absolute;
-    bottom: 8px;
     left: 0;
-    width: 200px;
-    height: 48px;
-    overflow: hidden;
-}
-/*左侧商品详细分类开始*/
-.nav_search .nav_search_box{
-    width: 1000px;
-    height: 56px;
-    margin: 0 auto;
-    padding-left: 200px;
-}
-.nav_search_box ul{
-
-}
-.nav_search_box ul li{
-    float: left;
-    padding-right: 54px;
-    line-height: 56px;
-    position: relative;
-}
-.nav_search_box ul li a{
-    font-size: 17px;
-    color: #000;
-    vertical-align: middle;
-    line-height: 66px;
-    height: 56px;
-    float: left;
-}
-.nsb_new,.nsb_patner{
-    width: 32px;
-    background-position: -275px -198px;
-    top: 9px;
-    height: 21px;
-    position: absolute;
-}
-.nsb_patner{
-    background-position: -268px -3px;
-}
-.nsb_text{
-    border: 1px solid #d3d3d3;
-    padding: 10px;
-    position: absolute;
-    text-align: center;
-    width: 150px;
-    background: #fff;
-    z-index: 333;
-    left: -72px;
-    top: 50px;
+    width: 76px;
+    height: 76px;
+    background: url("../images/jingling.png") -88px -592px no-repeat;
 }
 
-/*中部banner 通栏广告开始*/
-.nav_content{
-    zoom: 1;
-}
-.nav_cfl{
-    float: left;
-}
-.nav_cl{
-    width: 190px;
-    position: relative;
-}
-.nav_cl .nav_clist{
-    position: relative;
-    width: 190px;
-    height: 364px;
-    border-left: 1px solid #e6e6e6;
-    float: left;
-    z-index: 333;
-    border-top: 1px solid #e6e6e6;
-}
-
-.list_name a{
-    color: #000;
-}
-
-.list_name .list_nm{
-    border-bottom: 1px solid #e6e6e6;
-    border-right: 1px solid #e6e6e6;
-    font-size: 17px;
-    position: relative;
-    padding: 12px 15px 14.5px 20px;
-    font-weight: 400;
-    display: block;
-    color: #000000;
-}
-.list_icon{
-    background-position: -84px -36px;
-    display: inline-block;
-    background-image: url(../images/jiling.png);
-    background-repeat: no-repeat;
-    right: 15px;
-    top: 21px;
-    width: 6px;
-    height: 9px;
-    position: absolute;
-}
-.list_name .list_content{
-    width: 934px;
-    height: 343px;
-    background: #f7f7f7;
-    position: absolute;
-    left: 190px;
-    top: -1px;
-    padding: 0 22px 20px 52px;
-    /*display: none;*/
-    z-index: 333;
-    border-right: 1px solid #e6e6e6;
-    border-bottom: 1px solid #e6e6e6;
-    border-top: 1px solid #e6e6e6;
-}
-.list_content .list_1t{
-    width: 630px;
-    float: left;
-    margin-top: 20px;
-}
-.list_1t .list_1ta{
-    margin-top: 15px;
-}
-.list_1ta p{
+.nav_link .iPhone .t1 {
+    color: var(--color-text-primary);
     font-size: 13px;
-    color: #000;
-    font-family: arial,"微软雅黑",sans-serif;
+    font-weight: 600;
 }
-.list_1t ul{
-    margin-left: 55px;
-    border-bottom: 1px solid #e5e5e5;
-    width: 575px;
-    padding-bottom: 5px;
-    padding-top: 2px;
-}
-.list_1t ul li{
+
+.nav_link .iPhone .t2 {
+    color: var(--color-brand);
     font-size: 12px;
-    float: left;
-    line-height: 20px;
-    height: 20px;
 }
-.list_1t ul li a{
-    border-left: 1px solid #e5e5e5;
-    padding-left: 12px;
-    padding-right: 12px;
-    color: #000;
+
+.nav_link .iPhone img {
+    width: 118px;
+    height: auto;
+    margin-top: 2px;
+}
+
+/* 顶栏右侧：登录状态与购物车 */
+.nav_r > li:not(:last-child)::after {
+    content: "|";
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 11px;
+    pointer-events: none;
+}
+
+.nav_r .user-menu {
+    position: relative;
+}
+
+.nav_r .user-trigger {
+    color: #FCA5A5;
+    font-weight: 500;
+}
+
+.nav_r .user-trigger:hover {
+    color: #FFFFFF;
+}
+
+.nav_r .user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 124px;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-brand);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow-dropdown);
+    padding: 6px 0;
+    display: none;
+    z-index: 700;
+}
+
+.nav_r .user-menu.is-open .user-dropdown {
+    display: block;
+}
+
+.nav_r .user-dropdown a {
+    display: block;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--color-text-primary);
+    text-align: center;
     white-space: nowrap;
 }
-.list_rt{
-    width: 252px;
-    float: right;
-    margin-top: 17px;
+
+.nav_r .user-dropdown a:hover {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand);
 }
-.shop_banner_c{
-    width: 770px;
-    margin: 0 10px;
-    position: relative;
+
+.nav_r .shop a {
+    padding-right: 0;
 }
-.shop_banner_c .wrap{
-    width: 770px;
-    height: 365px;
+
+.nav_r .shop a::after {
+    right: 0;
+}
+
+.cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 6px;
+    margin-left: 6px;
+    border-radius: 999px;
+    background-color: var(--color-brand);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 顶部推广横幅 */
+.promo-banner {
+    padding-top: 8px;
+}
+
+.promo-banner .img_box {
     position: relative;
+    border-radius: var(--radius-md);
     overflow: hidden;
+    background-color: var(--color-bg-page);
 }
-.wrap ul{
-    position: relative;
+
+.promo-banner .promo-link {
+    display: block;
 }
-.wrap ul li{
-    width: 770px;
-    height: 365px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    /*z-index: 1;*/
-    transition: all .5s linear;
-}
-.wrap ul li a img{
-    height: 365px;
-    width: 770px;
-    border: none;
-    vertical-align: top;
-}
-.dots{
-    position: absolute;
-    bottom: 40px;
-    left: 0;
-    z-index: 111;
+
+.promo-banner .img_box img {
+    display: block;
     width: 100%;
-}
-.dots ul{
-    display: block;
-    position: absolute;
-    left: 385px;
-    top: 0;
-    list-style: none;
-    z-index: 333;
-}
-.dots ul li{
-    float: left;
-    width: 11px;
-    height: 11px;
-    line-height: 11px;
-    text-align: center;
-    border-radius: 50%;
-    background: wheat;
-    color: #fff;
-    margin: 5px;
-    cursor: pointer;
-
-}
-.active1{
-    float: left;
-    width: 11px;
-    height: 11px;
-    line-height: 11px;
-    text-align: center;
-    border-radius: 50%;
-    background: wheat;
-    color: #fff;
-    margin: 5px;
-    cursor: pointer;
-    z-index: 333;
+    height: auto;
 }
 
-.lunbo_left_btn{
-    float: left;
-    width: 41px;
-    height: 69px;
+.promo-banner .img_box .hide {
     position: absolute;
-    left: 0px;
-    top: 148px;
-    background-position: -88px -192px;
-    display: block;
-    z-index: 333;
+    right: 10px;
+    top: 10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: rgba(20, 20, 20, 0.5);
+    color: #FFFFFF;
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.18s ease, transform 0.18s ease;
 }
+
+.promo-banner .img_box .hide:hover {
+    background-color: rgba(20, 20, 20, 0.8);
+    transform: scale(1.06);
+}
+
+/* Logo 与搜索栏 */
+.header-main {
+    padding: 20px 0 14px;
+}
+
+.logo_box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo_box .logo {
+    width: 189px;
+    height: 37px;
+    flex-shrink: 0;
+    background: url("../images/jingling.png") -4px -363px no-repeat;
+}
+
+.logo_box .logo a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-indent: -9999px;
+    overflow: hidden;
+}
+
+.logo_text {
+    flex: 1;
+    max-width: 680px;
+    position: relative;
+}
+
+.search_box {
+    display: flex;
+    align-items: stretch;
+    height: 40px;
+    border: 1.5px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--color-bg-surface);
+    position: relative;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search_box:focus-within {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgba(226, 35, 26, 0.12);
+}
+
+.search_box input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 14px;
+    font-size: 13px;
+    color: var(--color-text-primary);
+    background-color: transparent;
+    outline: none;
+}
+
+.search_box input:focus-visible {
+    outline: none;
+}
+
+.search_box input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.search_box_img {
+    width: 58px;
+    flex-shrink: 0;
+    background-color: #1F2329;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.search_box_img:hover {
+    background-color: var(--color-brand);
+}
+
+.search-hot-tags {
+    position: absolute;
+    right: 68px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+}
+
+.search-hot-tags li a {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-text-secondary);
+    background-color: #F3F4F6;
+    border-radius: 999px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.search-hot-tags li a:hover {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand);
+}
+
+.search-feedback {
+    position: absolute;
+    left: 2px;
+    top: 100%;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+}
+
+/* 主频道导航 */
+.main-nav {
+    background-color: var(--color-bg-surface);
+}
+
+.nav_search {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 46px;
+}
+
+.category-toggle-btn {
+    width: 200px;
+    height: 40px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-text-primary);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    align-self: flex-end;
+    cursor: default;
+}
+
+.category-toggle-icon {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.nav_search_box {
+    flex: 1;
+    min-width: 0;
+}
+
+.nav_search_box > ul {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    flex-wrap: nowrap;
+}
+
+.nav_search_box > ul > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav_search_box > ul > li > a {
+    display: inline-flex;
+    align-items: center;
+    height: 46px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+}
+
+.nav_search_box > ul > li > a:hover {
+    color: var(--color-brand);
+}
+
+.nav-tag {
+    position: absolute;
+    top: 2px;
+    right: -28px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+}
+
+.nav-tag--new {
+    background-color: var(--color-brand);
+}
+
+.nav-tag--hot {
+    background-color: #EA580C;
+}
+
+.nav_search_box .nsb_text {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    min-width: 154px;
+    padding: 8px 0;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-brand);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow-dropdown);
+    z-index: 450;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.nav_search_box .has-dropdown:hover .nsb_text,
+.nav_search_box .has-dropdown:focus-within .nsb_text {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.nav_search_box .nsb_text p a {
+    display: block;
+    padding: 7px 16px;
+    font-size: 13px;
+    color: var(--color-text-primary);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.nav_search_box .nsb_text p a:hover {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand);
+}
+
+/* =========================================================
+   首屏三栏：分类菜单 + 主轮播 + 公告/精彩讨论
+   ========================================================= */
+
+.hero-section {
+    padding: 12px 0 8px;
+    background-color: var(--color-bg-surface);
+}
+
+.nav_content {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 232px;
+    gap: var(--grid-gap);
+    align-items: stretch;
+    height: 380px;
+    position: relative;
+}
+
+/* 左侧商品分类 */
+.nav_cl {
+    position: relative;
+    z-index: 300;
+    height: 100%;
+}
+
+.nav_clist {
+    height: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-surface);
+    position: relative;
+}
+
+#navCul {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#navCul > li {
+    flex: 1;
+    display: flex;
+}
+
+.list_name {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+}
+
+.list_name .list_nm {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    border-bottom: 1px solid var(--color-border-subtle);
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+#navCul > li:last-child .list_nm {
+    border-bottom: none;
+}
+
+#navCul > li:first-child .list_nm {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+#navCul > li:last-child .list_nm {
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+#navCul > li.is-active .list_nm,
+.list_name .list_nm:hover {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand);
+}
+
+.list_icon {
+    display: inline-block;
+    width: 6px;
+    height: 9px;
+    flex-shrink: 0;
+    background: url("../images/jingling.png") -84px -36px no-repeat;
+}
+
+.list_name .list_content {
+    display: none;
+    position: absolute;
+    left: 199px;
+    top: -1px;
+    width: 988px;
+    height: 380px;
+    background-color: #FAFAFB;
+    border: 1px solid var(--color-border);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    box-shadow: var(--shadow-dropdown);
+    padding: 20px 24px 20px 28px;
+    z-index: 350;
+    overflow-y: auto;
+}
+
+#navCul > li.is-active .list_content {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.list_content .list_1t {
+    flex: 1;
+    min-width: 0;
+}
+
+.list_1t .list_1ta {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.list_1t .list_1ta:last-child {
+    border-bottom: none;
+}
+
+.list_1ta p {
+    width: 112px;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.list_1ta p a {
+    color: var(--color-text-primary);
+}
+
+.list_1ta p a:hover {
+    color: var(--color-brand);
+}
+
+.list_1t ul {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 0;
+}
+
+.list_1t ul li {
+    font-size: 12px;
+    line-height: 24px;
+}
+
+.list_1t ul li a {
+    display: inline-block;
+    padding: 0 12px;
+    border-left: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+.list_1t ul li a:hover {
+    color: var(--color-brand);
+}
+
+.list_rt {
+    width: 252px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.list_rt a {
+    display: block;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-bg-surface);
+}
+
+.list_rt .classification_img {
+    display: block;
+    width: 252px;
+    height: 152px;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.list_rt a:hover .classification_img {
+    transform: scale(1.03);
+}
+
+/* 中部主轮播 */
+.shop_banner_c {
+    height: 100%;
+    min-width: 0;
+    position: relative;
+}
+
+.shop_banner_index {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: #111827;
+}
+
+.shop_banner_c .wrap {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.wrap ul {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.wrap ul li {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+
+.wrap ul li.is-active {
+    opacity: 1;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+.wrap ul li a,
+.wrap ul li a img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.wrap ul li a img {
+    object-fit: cover;
+}
+
+/* 轮播胶囊指示器 */
+.dots {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.dots ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(4px);
+}
+
+.dots ul li,
+.dots ul li.active1 {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.dots ul li:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.dots ul li.active2 {
+    width: 22px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+}
+
+/* 轮播左右箭头 */
+.lunbo_arrow_btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 56px;
+    border-radius: var(--radius-md);
+    background-color: rgba(0, 0, 0, 0.42);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.lunbo_left_btn {
+    left: 12px;
+}
+
 .lunbo_right_btn {
-    float: right;
-    width: 41px;
-    height: 69px;
-    position: absolute;
-    right: 0px;
-    top: 148px;
-    background-position: -130px -192px;
-    display: block;
-    z-index: 333;
+    right: 12px;
 }
-/*中部右侧新闻广告*/
-.shop_news{
-    position: relative;
-    width: 220px;
+
+.shop_banner_index:hover .lunbo_arrow_btn,
+.shop_banner_index:focus-within .lunbo_arrow_btn {
+    opacity: 1;
 }
-.shop_news .shop_right_top{
-    position: relative;
+
+.lunbo_arrow_btn:hover {
+    background-color: rgba(0, 0, 0, 0.72);
 }
-.shop_right_top .horn_box{
-    width: 220px;
-    background: #fff;
-    position: relative;
-    float: left;
+
+/* 右侧公告 + 精彩讨论 */
+.hero-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    min-width: 0;
+}
+
+.shop_right_top {
+    flex-shrink: 0;
+}
+
+.horn_box {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
     overflow: hidden;
 }
-.horn_box .horn_cont{
-    border: 1px solid #e6e6e6;
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-top: 3px;
-    padding-bottom: 0px;
+
+.horn_box .horn_cont {
     position: relative;
-    height: 61px;
+    height: 74px;
+    padding: 7px 12px;
     overflow: hidden;
 }
-.horn_cont ul{
-    height: 60px;
+
+.horn_box .horn_cont .horn_ring {
     position: absolute;
-}
-.horn_cont ul li{
-    text-indent: 20px;
-    height: 60px;
-    line-height: 20px;
-    overflow: hidden;
-}
-.horn_box .horn_cont .horn_ring{
-    position: absolute;
-    top: 4px;
+    top: 12px;
+    left: 11px;
     width: 16px;
     height: 13px;
-    background: url(http://pic.shop.lenovo.com.cn/g1/M00/00/F0/CmBZD1ZynUyAUnWjAAGn0mxLsoI703.png) -299px -320px;
+    background: url("../images/jingling.png") -299px -320px no-repeat;
+    z-index: 2;
 }
 
-
-
-.shop_right_down .horn_main{
-    width: 218px;
-    border-left: 1px solid #e6e6e6;
-    border-right: 1px solid #e6e6e6;
-    border-bottom: 1px solid #e6e6e6;
-    padding-bottom: 12px;
+.horn_cont ul {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.horn_cont ul li {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.horn_cont ul li a {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-indent: 20px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+}
+
+.horn_cont ul li a:hover {
+    color: var(--color-brand);
+}
+
+.shop_right_down {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+.horn_main {
+    width: 100%;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 0 12px 10px;
+    display: flex;
+    flex-direction: column;
+}
+
 .horn_main h2 {
-    font-size: 15px;
-    font-weight: normal;
-    line-height: 36px;
-    border-bottom: 1px dashed #e6e6e6;
-    padding-left: 9px;
-    padding-right: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+    flex-shrink: 0;
+    border-bottom: 1px dashed var(--color-border);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-primary);
 }
-.horn_main h2 span {
-    float: left;
-}
+
 .horn_main h2 a {
-    float: right;
-    color: #000;
     font-size: 12px;
+    font-weight: 400;
+    color: var(--color-text-muted);
 }
-.horn_main ul {
-    padding-top: 9px;
-    padding-right: 7px;
-    padding-left: 3px;
-    background: url(http://pic.shop.lenovo.com.cn/g1/M00/00/7B/CmBZEFZcEAeAchfVAAAG-2B8lnY220.gif) no-repeat center center;
+
+.horn_main h2 a:hover {
+    color: var(--color-brand);
 }
+
+.horn_main .hunter_horns {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 6px;
+}
+
 .horn_main ul li {
-    overflow: hidden;
-    background: #fff;
+    min-width: 0;
 }
+
 .horn_main ul li a {
-    font-size: 12px;
-    color: #000;
     display: block;
+    font-size: 13px;
+    line-height: 32px;
+    height: 32px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
     overflow: hidden;
-    line-height: 34px;
-    height: 34px;
-}
-.nav a:hover{
-    color: #C81623;
-}
-.nav_ul li a:hover{
-    color: #C81623 !important;
-}
-.nav_r li a:hover{
-    color: #C81623;
+    text-overflow: ellipsis;
 }
 
-
-.shop_banner_c .lunbo_arrow_btn{
-    cursor: pointer ;
-}
-/*小圆点公共类*/
-.active2{
-    background-color: black !important;
-    float: left;
-    width: 11px;
-    height: 11px;
-    line-height: 11px;
-    text-align: center;
-    border-radius: 50%;
-    color: #fff;
-    margin: 5px;
-    cursor: pointer;
-    z-index: 333;
-}
-/*头部张天爱点击隐藏图*/
-.nav .img_box{
-    margin-top: 2px;
-    position: relative;
-}
-.nav .img_box .hide {
-    background: url(http://m2.lefile.cn/sp/c/css/icons/icon_new.png) -7px -7px;
-    position: absolute;
-    right: 5px;
-    top: 5px;
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    text-indent: -9999px;
-    cursor: pointer;
-}
-.nav .weibo a em:hover{
-    color: #C81623;
+.horn_main ul li a:hover {
+    color: var(--color-brand);
 }
 
-/***********************************************/
-/****************  头部结束 ********************/
-/************************************************/
+/* =========================================================
+   响应式断点：中屏 / 平板 / 手机
+   ========================================================= */
 
+@media (max-width: 1280px) {
+    .nav_content {
+        grid-template-columns: 190px minmax(0, 1fr) 210px;
+    }
 
+    .category-toggle-btn {
+        width: 190px;
+    }
 
+    .list_name .list_content {
+        left: 189px;
+        width: calc(100vw - 230px);
+        max-width: 960px;
+    }
 
+    .nav_search_box > ul {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .nav_ul {
+        display: none;
+    }
+
+    .nav_link > li:first-child::before {
+        display: none;
+    }
+
+    .nav_link > li:first-child .nav_link_trigger {
+        padding-left: 0;
+    }
+
+    .category-toggle-btn {
+        width: auto;
+        padding: 0 14px;
+        height: 34px;
+        border-radius: var(--radius-md);
+        align-self: center;
+        cursor: pointer;
+    }
+
+    .nav_search {
+        gap: 16px;
+        height: auto;
+        padding: 8px 0;
+        flex-wrap: wrap;
+    }
+
+    .nav_search_box {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .nav_search_box::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav_search_box > ul {
+        gap: 18px;
+    }
+
+    .nav_search_box > ul > li > a {
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .nav-tag {
+        position: static;
+        margin-left: 4px;
+    }
+
+    .nav_content {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+    }
+
+    .nav_cl {
+        display: none;
+        height: auto;
+    }
+
+    .nav_cl.is-drawer-open {
+        display: block;
+    }
+
+    #navCul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .list_name .list_nm {
+        height: 44px;
+    }
+
+    #navCul > li.is-active .list_content,
+    .list_name .list_content {
+        display: none !important;
+    }
+
+    .shop_banner_c {
+        height: auto;
+        aspect-ratio: 770 / 365;
+    }
+
+    .lunbo_arrow_btn {
+        opacity: 0.85;
+    }
+
+    .hero-aside {
+        height: auto;
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .shop_right_top {
+        width: 38%;
+    }
+
+    .shop_right_top .horn_box,
+    .shop_right_top .horn_cont {
+        height: 74px;
+    }
+
+    .shop_right_down {
+        width: 62%;
+    }
+}
+
+@media (max-width: 640px) {
+    .promo-banner .img_box .hide {
+        width: 20px;
+        height: 20px;
+        font-size: 13px;
+        top: 4px;
+        right: 4px;
+    }
+
+    .topbar-left {
+        display: none;
+    }
+
+    .nav_bar {
+        justify-content: flex-end;
+    }
+
+    .header-main {
+        padding: 14px 0 12px;
+    }
+
+    .logo_box {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .logo_box .logo {
+        margin: 0 auto;
+    }
+
+    .logo_text {
+        max-width: 100%;
+    }
+
+    .search_box {
+        height: 42px;
+    }
+
+    .search-hot-tags {
+        position: static;
+        transform: none;
+        margin-top: 8px;
+        flex-wrap: wrap;
+    }
+
+    .search_box {
+        overflow: visible;
+        flex-wrap: wrap;
+        height: auto;
+        border: none;
+        box-shadow: none !important;
+    }
+
+    .search_box input {
+        height: 40px;
+        border: 1.5px solid var(--color-border-strong);
+        border-right: none;
+        border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    .search_box input:focus {
+        border-color: var(--color-brand);
+    }
+
+    .search_box_img {
+        height: 40px;
+        border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .search-hot-tags {
+        width: 100%;
+        order: 3;
+    }
+
+    .search-feedback {
+        position: static;
+        margin-top: 6px;
+    }
+
+    .hero-aside {
+        flex-direction: column;
+    }
+
+    .shop_right_top,
+    .shop_right_down {
+        width: 100%;
+    }
+
+    .shop_right_top .horn_cont {
+        height: 74px;
+        min-height: 74px;
+    }
+
+    .lunbo_arrow_btn {
+        width: 30px;
+        height: 44px;
+    }
+}
